@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  MONGO_URI: "mongodb://mongodb:27017/bestbuydb"
+  ORDER_SERVICE_URL: "http://order-service:3000"
+  PRODUCT_SERVICE_URL: "http://product-service:3001"
+  STORE_FRONT_PORT: "3002"
+  STORE_ADMIN_PORT: "3003"
