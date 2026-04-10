@@ -41,8 +41,9 @@ kind: Service
 metadata:
   name: product-service
 spec:
+  type: LoadBalancer
   selector:
     app: product-service
   ports:
-    - port: 3001
+    - port: 80
       targetPort: 3001
