@@ -1,4 +1,4 @@
-# Best Buy Cloud-Native App — Final Project (CST8915)
+# Best Buy Cloud-Native App - Final Project (CST8915)
 
 ## Application Overview
 
@@ -50,23 +50,23 @@ graph TD
 
 | Service | What it does | Port |
 |---|---|---|
-| Store-Front | Customer shopping website — browse products, add to cart, place orders | 3002 |
-| Store-Admin | Employee portal — view orders, manage products, update order status | 3003 |
-| Order-Service | REST API — creates and manages customer orders in MongoDB | 3000 |
-| Product-Service | REST API — manages product catalog in MongoDB | 3001 |
-| Makeline-Service | Background worker — polls for pending orders and marks them completed | — |
-| MongoDB | Database — stores all orders and products using a StatefulSet with persistent storage | 27017 |
+| Store-Front | Customer shopping website - browse products, add to cart, place orders | 3002 |
+| Store-Admin | Employee portal - view orders, manage products, update order status | 3003 |
+| Order-Service | REST API - creates and manages customer orders in MongoDB | 3000 |
+| Product-Service | REST API - manages product catalog in MongoDB | 3001 |
+| Makeline-Service | Background worker - polls for pending orders and marks them completed | - |
+| MongoDB | Database - stores all orders and products using a StatefulSet with persistent storage | 27017 |
 
 ---
 
 ## Why These Design Choices?
 
-- **StatefulSet for MongoDB** — MongoDB needs stable storage and a fixed identity. If the pod restarts, data must survive. StatefulSets give each pod its own persistent volume.
-- **ConfigMap for configuration** — Service URLs and MongoDB URI are stored in a ConfigMap so we can change them without rebuilding Docker images.
-- **Secrets for sensitive data** — MongoDB password is stored as a Kubernetes Secret, not hardcoded in code.
-- **Server-side proxy in Store-Front/Store-Admin** — The browser cannot reach internal Kubernetes services directly. The Node.js servers act as proxies, forwarding browser requests to internal services.
-- **Separate repo per service** — Each microservice has its own GitHub repo and CI/CD pipeline. This is real-world practice — each team owns their service independently.
-- **Liveness and Readiness Probes** — All services have `/health` endpoints. Kubernetes uses these to restart unhealthy pods automatically.
+- **StatefulSet for MongoDB** - MongoDB needs stable storage and a fixed identity. If the pod restarts, data must survive. StatefulSets give each pod its own persistent volume.
+- **ConfigMap for configuration** - Service URLs and MongoDB URI are stored in a ConfigMap so we can change them without rebuilding Docker images.
+- **Secrets for sensitive data** - MongoDB password is stored as a Kubernetes Secret, not hardcoded in code.
+- **Server-side proxy in Store-Front/Store-Admin** - The browser cannot reach internal Kubernetes services directly. The Node.js servers act as proxies, forwarding browser requests to internal services.
+- **Separate repo per service** - Each microservice has its own GitHub repo and CI/CD pipeline. This is real-world practice - each team owns their service independently.
+- **Liveness and Readiness Probes** - All services have `/health` endpoints. Kubernetes uses these to restart unhealthy pods automatically.
 
 ---
 
@@ -90,7 +90,7 @@ graph TD
 - Docker Desktop installed
 - An Azure student subscription
 
-### Step 1 — Create AKS Cluster
+### Step 1 - Create AKS Cluster
 ```bash
 az login
 az group create --name bestbuy-rg --location canadacentral
@@ -98,7 +98,7 @@ az aks create --resource-group bestbuy-rg --name bestbuy-aks --node-count 1 --no
 az aks get-credentials --resource-group bestbuy-rg --name bestbuy-aks
 ```
 
-### Step 2 — Deploy All Services
+### Step 2 - Deploy All Services
 ```bash
 cd "Deployment Files"
 kubectl apply -f configmap.yaml
@@ -111,7 +111,7 @@ kubectl apply -f store-admin-deployment.yaml
 kubectl apply -f store-front-deployment.yaml
 ```
 
-### Step 3 — Fix MongoDB DNS for Order and Makeline Services
+### Step 3 - Fix MongoDB DNS for Order and Makeline Services
 ```bash
 kubectl edit configmap app-config
 # Change MONGO_URI to: mongodb://mongodb-0.mongodb:27017/bestbuydb
@@ -119,13 +119,13 @@ kubectl rollout restart deployment/order-service
 kubectl rollout restart deployment/makeline-service
 ```
 
-### Step 4 — Get Public URLs
+### Step 4 - Get Public URLs
 ```bash
 kubectl get services
 # Look for EXTERNAL-IP of store-front and store-admin
 ```
 
-### Step 5 — Verify All Pods Running
+### Step 5 - Verify All Pods Running
 ```bash
 kubectl get pods
 ```
@@ -136,10 +136,10 @@ kubectl get pods
 
 Each microservice has a GitHub Actions pipeline with 4 stages:
 
-1. **Build** — Builds Docker image and pushes to Docker Hub with commit SHA tag
-2. **Test** — Runs `npm test`
-3. **Release** — Tags image as `latest` on Docker Hub
-4. **Deploy** — Updates the running deployment on AKS using `kubectl set image`
+1. **Build** - Builds Docker image and pushes to Docker Hub with commit SHA tag
+2. **Test** - Runs `npm test`
+3. **Release** - Tags image as `latest` on Docker Hub
+4. **Deploy** - Updates the running deployment on AKS using `kubectl set image`
 
 Secrets required per repo: `DOCKER_USERNAME`, `DOCKER_PASSWORD`, `KUBE_CONFIG_DATA`
 Variables required per repo: `DOCKER_IMAGE_NAME`, `DEPLOYMENT_NAME`, `CONTAINER_NAME`
@@ -155,5 +155,5 @@ Variables required per repo: `DOCKER_IMAGE_NAME`, `DEPLOYMENT_NAME`, `CONTAINER_
 ## Bonus Features Implemented
 
 - ✅ Liveness and Readiness Probes on all services
-- ✅ Server-side proxy architecture (secure — backend services not exposed to browser)
+- ✅ Server-side proxy architecture (secure - backend services not exposed to browser)
 - ✅ Meaningful commit history across all repositories
