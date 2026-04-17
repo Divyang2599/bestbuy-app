@@ -148,7 +148,7 @@ Variables required per repo: `DOCKER_IMAGE_NAME`, `DEPLOYMENT_NAME`, `CONTAINER_
 
 ## Demo Video
 
-🎥 YouTube Link: **[ADD YOUR YOUTUBE LINK HERE]**
+🎥 YouTube Link: **[https://youtu.be/U5SV9DVvO94?si=CfhjVjMcqmsr-H5P]**
 
 ---
 
