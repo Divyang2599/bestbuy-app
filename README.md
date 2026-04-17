@@ -8,6 +8,12 @@ The application is fully containerized with Docker, deployed on Azure Kubernetes
 
 ---
 
+## Demo Video
+
+🎥 YouTube Link: **[https://youtu.be/U5SV9DVvO94?si=CfhjVjMcqmsr-H5P]**
+
+---
+
 ## Architecture Diagram
 
 ```mermaid
@@ -144,11 +150,6 @@ Each microservice has a GitHub Actions pipeline with 4 stages:
 Secrets required per repo: `DOCKER_USERNAME`, `DOCKER_PASSWORD`, `KUBE_CONFIG_DATA`
 Variables required per repo: `DOCKER_IMAGE_NAME`, `DEPLOYMENT_NAME`, `CONTAINER_NAME`
 
----
-
-## Demo Video
-
-🎥 YouTube Link: **[https://youtu.be/U5SV9DVvO94?si=CfhjVjMcqmsr-H5P]**
 
 ---
 
